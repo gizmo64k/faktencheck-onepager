@@ -1,0 +1,16 @@
+{
+  "titel": "Wird es in Beispielstadt immer lauter?",
+  "hinweis": "Alle Zahlen in dieser Datei sind frei erfunden.",
+  "reihe": {
+    "jahre": [2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+    "beschwerden": [4120, 4310, 4480, 4390, 4250, 3610, 3540, 3980, 4060, 3890, 3720],
+    "nachts": [1510, 1580, 1690, 1640, 1560, 1180, 1150, 1390, 1420, 1330, 1260]
+  },
+  "vergleich": [
+    ["Nordstadt", 9.4, "g"],
+    ["Hafenviertel", 8.1, "g"],
+    ["Stadtdurchschnitt", 6.2, "g"],
+    ["Beispielstadt-Mitte", 5.8, "b"],
+    ["Westend", 3.9, "g"]
+  ]
+}

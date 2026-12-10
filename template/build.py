@@ -7,6 +7,8 @@ import shutil
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "out")
 FONTS = os.path.join(HERE, "..", "fonts")
+VORLAGE_URL = "https://github.com/gizmo64k/faktencheck-onepager"
+VORLAGE_HINWEIS = True
 
 
 def read(name):
@@ -23,6 +25,15 @@ assert r["beschwerden"][-1] == 3720
 
 head = read("_head.html").replace("{{TITEL}}", data["titel"])
 body = read("_body.html")
+
+# Hinweis auf die Vorlage ans Ende der Fußzeile. Mit VORLAGE_HINWEIS = False abschaltbar.
+if VORLAGE_HINWEIS and VORLAGE_URL not in body:
+    hinweis = (
+        '<br><br>Gebaut mit der Vorlage <a href="' + VORLAGE_URL
+        + '" target="_blank" rel="noopener">faktencheck-onepager</a>.'
+    )
+    assert body.count("</footer>") == 1, "Die Seite braucht genau eine Fußzeile (<footer>)."
+    body = body.replace("</footer>", hinweis + "</footer>")
 js = (
     "(function(){\nvar DT="
     + json.dumps(data, ensure_ascii=False, separators=(",", ":"))

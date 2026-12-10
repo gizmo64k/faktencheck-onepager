@@ -38,6 +38,8 @@ Für eine echte Seite ersetzt du `_body.html`, `_page.js` und `data.json`. `_hea
 
 Die Zahlen in `data.json` und auf der Beispielseite sind erfunden und dienen nur dazu, die Bausteine zu zeigen.
 
+`build.py` hängt ans Ende der Fußzeile jeder Seite den Hinweis „Gebaut mit der Vorlage faktencheck-onepager“ mit Link auf dieses Repository. Wer das nicht möchte, setzt in `build.py` `VORLAGE_HINWEIS = False`.
+
 ## Hinweis
 
 Entstanden in Zusammenarbeit mit Claude (Anthropic). Benutzung auf eigene Gefahr. Seiten, die mit dieser Vorlage entstehen, sind keine Finanz-, Steuer- oder Rechtsberatung, und für ihre Inhalte ist verantwortlich, wer sie veröffentlicht.

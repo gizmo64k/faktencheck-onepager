@@ -30,7 +30,7 @@ Aufbau von oben nach unten:
 4. Bilanz: Was stimmt, was nicht stimmt, was strittig bleibt.
 5. „So liest man diese Seite richtig“ (Methode und Grenzen).
 6. Alle Quellen.
-7. Fußzeile mit Datum und Urheberangabe.
+7. Fußzeile mit Datum, Urheberangabe und dem Hinweis auf diese Vorlage.
 
 ## Von der Behauptung zur Frage
 
@@ -191,7 +191,7 @@ Arbeitsordner mit getrennten Teilen, die ein Skript zusammensetzt:
 | `_helpers.js` | Diagramm-Funktionen (Anhang C) |
 | `_page.js` | die Aufrufe für diese Seite: welche Diagramme, Legenden und Tabellen |
 | `data.json` | alle Zahlen |
-| `build.py` | prüft Kernzahlen, setzt `index.html` zusammen, kopiert die Schriften |
+| `build.py` | prüft Kernzahlen, setzt `index.html` zusammen, hängt den Hinweis auf die Vorlage an die Fußzeile, kopiert die Schriften |
 
 Die Daten stehen als ein JSON-Objekt im Skript am Ende der Seite. Texte im HTML enthalten nur die Zahlen, die auch im JSON stehen.
 
@@ -211,6 +211,7 @@ Vor der Auslieferung, jedes Mal:
 - Die Seite veröffentlichen oder als Datei übergeben, dazu ein Zip mit `index.html`, den acht Schriftdateien und der Lizenz für den eigenen Server.
 - In der Antwort an den Auftraggeber: das Urteil, die drei bis fünf wichtigsten Zahlen, was die Behauptungen stützt, was ihnen widerspricht, die Einschränkungen und die Links, die sich nicht prüfen ließen. Das gilt auch, wenn das Ergebnis seiner Sicht widerspricht.
 - Dachzeile und Fußzeile nennen Stand und Urheber, zum Beispiel: „Recherche, Auswertung, Texte und Umsetzung: [Modell], ein KI-Modell von [Anbieter], auf Anfrage. Fehler sind trotz Prüfung möglich, im Zweifel gilt die Quelle.“ Der Auftraggeber wird nur genannt, wenn er das ausdrücklich möchte.
+- Die Fußzeile endet immer mit dem Hinweis auf die Vorlage: „Gebaut mit der Vorlage faktencheck-onepager“, verlinkt auf `https://github.com/gizmo64k/faktencheck-onepager`. `build.py` hängt ihn automatisch an. Wer die Seite ohne das Skript baut, setzt ihn von Hand.
 
 ## Kurzliste
 
@@ -223,7 +224,7 @@ Vor der Auslieferung, jedes Mal:
 - [ ] Keine Farbe außerhalb der Tabelle, Bernstein nur für Behauptungen
 - [ ] 400 Pixel ohne waagerechtes Scrollen, keine Anfragen nach außen
 - [ ] Bildschirmfotos angesehen, Links geprüft
-- [ ] Stand und Urheber in Dachzeile und Fußzeile
+- [ ] Stand und Urheber in Dachzeile und Fußzeile, Hinweis auf die Vorlage am Ende der Fußzeile
 
 ---
 
@@ -582,7 +583,7 @@ function hbars(id,rows,lab,share){var h=document.getElementById(id),mx=0;rows.fo
 <section class="sec wrap" id="methode"><h2>So liest man diese Seite richtig</h2><ul class="meth"><li><b>Stichwort.</b> …</li></ul></section>
 <section class="sec wrap" id="quellen"><h2>Alle Quellen</h2><ul class="src"><li>…</li></ul></section>
 
-<footer class="end wrap">Zusammengestellt am … aus den oben verlinkten Quellen. … Urheberangabe.</footer>
+<footer class="end wrap">Zusammengestellt am … aus den oben verlinkten Quellen. … Urheberangabe.<br><br>Gebaut mit der Vorlage <a href="https://github.com/gizmo64k/faktencheck-onepager" target="_blank" rel="noopener">faktencheck-onepager</a>.</footer>
 
 <script>
 (function(){
